@@ -6,7 +6,7 @@ services:
     image: ghcr.io/therepos/kasm/upscayl:latest
     container_name: upscayl
     ports:
-      - "3029:6901"
+      - "3412:6901"
     environment:
       - VNC_PW=${VNC_PW:-password}
       - NVIDIA_DRIVER_CAPABILITIES=all

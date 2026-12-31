@@ -17,7 +17,7 @@ kasm
 - **ci-upscayl.yml** - builds the image on every change to `upscayl` and pushes it to `ghcr.io/therepos/kasm/upscayl`.
 - **upscayl** - the image upscaler; needs an NVIDIA GPU with its driver and the NVIDIA Container Toolkit.
   - **Dockerfile** - takes the newest Upscayl at build time, so a rebuild is the update.
-  - **docker-compose.yml** - the Portainer stack: `https://<host-ip>:3029`, user `kasm_user`, password from `VNC_PW`.
+  - **docker-compose.yml** - the Portainer stack: `https://<host-ip>:3412`, user `kasm_user`, password from `VNC_PW`.
 
 ## Upscayl
 

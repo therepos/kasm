@@ -1,28 +1,29 @@
 ## Usage
 
-1. Requires NVIDIA GPU with drivers and NVIDA Container Toolkit.
-2. Docker pull `ghcr.io/therepos/kasm-upscayl/upscayl:latest`.
-3. Deploy docker compose via portainer stack.
+Desktop apps built as Kasm images, opened in a browser from the Docker VM.
 
 ## Structure
 
 ```
-kasm/
-├── .github/workflows/
-└── upscayl/
+kasm
+├── .github
+│   └── workflows
+│       └── ci-upscayl.yml
+└── upscayl
     ├── Dockerfile
-    ├── docker-compose.yml
-    └── ...app-specific files
+    └── docker-compose.yml
 ```
+
+- **ci-upscayl.yml** - builds the image on every change to `upscayl` and pushes it to `ghcr.io/therepos/kasm/upscayl`.
+- **upscayl** - the image upscaler; needs an NVIDIA GPU with its driver and the NVIDIA Container Toolkit.
+  - **Dockerfile** - takes the newest Upscayl at build time, so a rebuild is the update.
+  - **docker-compose.yml** - the Portainer stack: `https://<host-ip>:3029`, user `kasm_user`, password from `VNC_PW`.
+
+## Upscayl
+
+- **Password** - set `VNC_PW` in the stack; left empty it is `password`.
+- **Files** - the Downloads folder inside is `/mnt/sec/media/shared` on the VM; anything saved elsewhere goes when the stack is updated.
 
 ## Resources
 
 - [Upscayl](https://upscayl.org/)
-
-
-<!-- | Image | Description | GHCR |
-|---|---|---|
-| **upscayl** |  () | `ghcr.io/therepos/kasm-images/upscayl:1.17.0` |
-| **comfyui** | Node-based AI image generation ([ComfyUI](https://github.com/comfyanonymous/ComfyUI)) | `ghcr.io/therepos/kasm-images/comfyui:1.17.0` |
-| **iopaint** | AI inpainting/outpainting tool (coming soon) | — | -->
-
